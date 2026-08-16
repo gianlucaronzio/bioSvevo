@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Biografia — Italo Svevo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Lora:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --parchment:#F5F0E6;
+    --parchment-dark:#EAE1CE;
+    --ink:#1C1A16;
+    --ink-soft:#4A453C;
+    --red:#8B1A1A;
+    --red-soft:#B23A3A;
+    --gold:#B9974A;
+    --line:#C9BFA6;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{
+    background:var(--parchment);
+    color:var(--ink);
+    font-family:'Lora',serif;
+    line-height:1.6;
+    padding:0 0 60px;
+  }
+  ::selection{background:var(--red);color:var(--parchment);}
+
+  /* ===== HEADER ===== */
+  header{
+    text-align:center;
+    padding:56px 20px 40px;
+    background:
+      radial-gradient(ellipse at top, rgba(139,26,26,0.06), transparent 60%),
+      var(--parchment);
+    border-bottom:3px double var(--line);
+    position:relative;
+  }
+  .kicker{
+    font-family:'Cinzel',serif;
+    font-size:0.72rem;
+    letter-spacing:0.35em;
+    text-transform:uppercase;
+    color:var(--red);
+    margin-bottom:14px;
+  }
+  h1{
+    font-family:'Cinzel',serif;
+    font-weight:700;
+    font-size:clamp(2rem, 5vw, 3.2rem);
+    color:var(--ink);
+    letter-spacing:0.02em;
+  }
+  .anni-vita{
+    font-family:'Cinzel',serif;
+    font-size:1.1rem;
+    color:var(--ink-soft);
+    margin-top:10px;
+    letter-spacing:0.08em;
+  }
+  .citazione-chiave{
+    max-width:640px;
+    margin:24px auto 0;
+    font-style:italic;
+    color:var(--ink-soft);
+    font-size:1.05rem;
+    position:relative;
+    padding:0 30px;
+  }
+  .citazione-chiave::before,
+  .citazione-chiave::after{
+    content:'';
+    position:absolute;
+    top:50%;
+    width:22px;
+    height:1px;
+    background:var(--red-soft);
+  }
+  .citazione-chiave::before{left:0;}
+  .citazione-chiave::after{right:0;}
+
+  main{max-width:980px;margin:0 auto;padding:0 20px;}
+
+  /* ===== IN BREVE / QUICK FACTS ===== */
+  .in-breve{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(150px,1fr));
+    gap:1px;
+    background:var(--line);
+    border:1px solid var(--line);
+    margin-top:44px;
+  }
+  .fatto{
+    background:var(--parchment);
+    padding:20px 16px;
+    text-align:center;
+  }
+  .fatto .icona{
+    width:26px;height:26px;
+    margin:0 auto 10px;
+    color:var(--red);
+  }
+  .fatto .icona svg{width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:1.6;}
+  .fatto .etichetta{
+    font-family:'Cinzel',serif;
+    font-size:0.62rem;
+    letter-spacing:0.15em;
+    text-transform:uppercase;
+    color:var(--ink-soft);
+    margin-bottom:6px;
+  }
+  .fatto .valore{
+    font-weight:600;
+    font-size:0.95rem;
+    color:var(--ink);
+  }
+
+  /* ===== SEZIONI GENERICHE ===== */
+  section{margin-top:64px;}
+  .titolo-sezione{
+    font-family:'Cinzel',serif;
+    font-size:1.5rem;
+    font-weight:600;
+    text-align:center;
+    color:var(--ink);
+    margin-bottom:8px;
+  }
+  .sottotitolo-sezione{
+    text-align:center;
+    font-style:italic;
+    color:var(--ink-soft);
+    font-size:0.92rem;
+    margin-bottom:40px;
+  }
+  .fregio{
+    width:60px;height:2px;
+    background:var(--red);
+    margin:14px auto 0;
+  }
+
+  b, strong, .kw{color:var(--red); font-weight:600;}
+
+  /* ===== TIMELINE ===== */
+  .timeline{
+    position:relative;
+    padding-left:0;
+  }
+  .timeline::before{
+    content:'';
+    position:absolute;
+    left:24px;
+    top:6px;
+    bottom:6px;
+    width:2px;
+    background:linear-gradient(to bottom, transparent, var(--line) 4%, var(--line) 96%, transparent);
+  }
+  .tappa{
+    position:relative;
+    padding:0 0 40px 64px;
+  }
+  .tappa:last-child{padding-bottom:0;}
+  .tappa .puntino{
+    position:absolute;
+    left:24px;
+    top:4px;
+    transform:translateX(-50%);
+    width:34px;height:34px;
+    border-radius:50%;
+    background:var(--parchment);
+    border:2px solid var(--red);
+    display:flex;align-items:center;justify-content:center;
+    color:var(--red);
+    z-index:2;
+  }
+  .tappa .puntino svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;}
+  .tappa.morte .puntino{background:var(--ink);border-color:var(--ink);color:var(--parchment);}
+  .tappa .anno{
+    font-family:'Cinzel',serif;
+    font-weight:700;
+    color:var(--red);
+    font-size:1rem;
+    letter-spacing:0.05em;
+    margin-bottom:4px;
+    display:block;
+  }
+  .tappa .titolo-tappa{
+    font-weight:600;
+    font-size:1.08rem;
+    color:var(--ink);
+    margin-bottom:6px;
+  }
+  .tappa .testo-tappa{
+    color:var(--ink-soft);
+    font-size:0.96rem;
+    max-width:640px;
+  }
+
+  /* ===== OPERE PRINCIPALI ===== */
+  .opere{
+    display:grid;
+    grid-template-columns:1fr;
+    gap:1px;
+    background:var(--line);
+    border:1px solid var(--line);
+  }
+  @media(min-width:640px){
+    .opere{grid-template-columns:1fr 1fr;}
+  }
+  .opera-item{
+    background:var(--parchment);
+    padding:18px 22px;
+    display:flex;
+    align-items:baseline;
+    gap:16px;
+  }
+  .opera-item .opera-anno{
+    font-family:'Cinzel',serif;
+    font-weight:700;
+    color:var(--red);
+    font-size:1.05rem;
+    letter-spacing:0.03em;
+    flex-shrink:0;
+    min-width:70px;
+  }
+  .opera-item .opera-corpo .opera-titolo{
+    font-weight:600;
+    color:var(--ink);
+    font-size:0.98rem;
+  }
+  .opera-item .opera-corpo .opera-nota{
+    color:var(--ink-soft);
+    font-size:0.86rem;
+    margin-top:2px;
+  }
+
+  /* ===== FASI DELLA VITA ===== */
+  .fasi{
+    display:flex;
+    flex-direction:column;
+    gap:28px;
+  }
+  .fase{
+    background:var(--parchment-dark);
+    border-left:4px solid var(--red);
+    padding:22px 26px;
+  }
+  .fase h3{
+    font-family:'Cinzel',serif;
+    font-size:1.05rem;
+    color:var(--ink);
+    margin-bottom:10px;
+    letter-spacing:0.02em;
+  }
+  .fase p{color:var(--ink-soft); font-size:0.98rem;}
+
+  /* ===== CONTESTO ===== */
+  .contesto-box{
+    display:grid;
+    grid-template-columns:1fr;
+    gap:20px;
+    background:var(--parchment);
+    border:1px solid var(--line);
+    padding:26px 28px;
+  }
+  @media(min-width:640px){
+    .contesto-box{grid-template-columns:1fr 1fr;}
+  }
+  .contesto-box h4{
+    font-family:'Cinzel',serif;
+    font-size:0.78rem;
+    letter-spacing:0.12em;
+    text-transform:uppercase;
+    color:var(--red);
+    margin-bottom:8px;
+  }
+  .contesto-box p{color:var(--ink-soft); font-size:0.95rem;}
+
+  /* ===== MAPPA DEI LUOGHI (opzionale) ===== */
+  .luoghi{
+    display:flex;
+    flex-wrap:wrap;
+    gap:12px;
+    justify-content:center;
+  }
+  .luogo{
+    display:flex;
+    align-items:center;
+    gap:8px;
+    background:var(--parchment-dark);
+    border:1px solid var(--line);
+    padding:10px 16px;
+    font-size:0.9rem;
+  }
+  .luogo svg{width:15px;height:15px;stroke:var(--red);fill:none;stroke-width:1.8;flex-shrink:0;}
+
+  footer{
+    text-align:center;
+    margin-top:70px;
+    padding-top:24px;
+    border-top:1px solid var(--line);
+    color:var(--ink-soft);
+    font-size:0.8rem;
+    font-style:italic;
+  }
+
+  @media print{
+    body{padding:0;}
+    .timeline::before{background:var(--line);}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="kicker" id="kicker">Autori della letteratura italiana — quinta liceo</div>
+  <h1 id="nome-autore">Nome Autore</h1>
+  <div class="anni-vita" id="anni-vita">1798 – 1837</div>
+  <p class="citazione-chiave" id="citazione-chiave">Una frase o verso emblematico dell'autore.</p>
+</header>
+
+<main>
+
+  <div class="in-breve" id="in-breve"></div>
+
+  <section>
+    <div class="titolo-sezione">Linea del tempo</div>
+    <div class="sottotitolo-sezione">Le tappe fondamentali, dalla nascita alle opere maggiori</div>
+    <div class="fregio"></div>
+    <div class="timeline" id="timeline" style="margin-top:44px;"></div>
+  </section>
+
+  <section>
+    <div class="titolo-sezione">Opere principali</div>
+    <div class="sottotitolo-sezione">Titolo e anno: le date da ricordare a memoria</div>
+    <div class="fregio"></div>
+    <div class="opere" id="opere" style="margin-top:36px;"></div>
+  </section>
+
+  <section>
+    <div class="titolo-sezione">Le fasi della vita</div>
+    <div class="fregio"></div>
+    <div class="fasi" id="fasi" style="margin-top:36px;"></div>
+  </section>
+
+  <section id="sezione-luoghi" style="display:none;">
+    <div class="titolo-sezione">I luoghi</div>
+    <div class="fregio"></div>
+    <div class="luoghi" id="luoghi" style="margin-top:30px;"></div>
+  </section>
+
+  <section>
+    <div class="titolo-sezione">Contesto</div>
+    <div class="fregio"></div>
+    <div class="contesto-box" id="contesto" style="margin-top:36px;"></div>
+  </section>
+
+  <footer id="footer-nota">Scheda biografica sintetica — materiale di ripasso per la maturità</footer>
+
+</main>
+
+<script>
+/* ============================================================
+   DATI DELL'AUTORE
+   Sostituisci interamente questo oggetto con i dati dell'autore
+   richiesto. Non toccare il motore di rendering sotto.
+   ============================================================ */
+const AUTORE = {
+  nome: "Italo Svevo",
+  anniVita: "1861 – 1928",
+  citazioneChiave: "«la vita non è né brutta né bella, ma è originale»",
+
+  inBreve: [
+    { icona: "nascita", etichetta: "Nascita", valore: "Trieste, 1861 (Aron Ettore Schmitz)" },
+    { icona: "morte",   etichetta: "Morte",   valore: "Motta di Livenza, 1928" },
+    { icona: "opera",   etichetta: "Opera principale", valore: "La coscienza di Zeno (1923)" },
+    { icona: "penna",   etichetta: "Movimento", valore: "romanzo psicoanalitico, oltre il Naturalismo" },
+    { icona: "formazione", etichetta: "Formazione", valore: "collegio commerciale in Germania, poi impiegato di banca" },
+    { icona: "luogo",   etichetta: "Luogo chiave", valore: "Trieste, città di frontiera mitteleuropea" }
+  ],
+
+  // Elenco dedicato: OGNI opera importante va qui con l'anno esatto,
+  // anche se compare già come tappa in timeline (la timeline può omettere
+  // opere minori per motivi di sintesi, questo elenco no).
+  operePrincipali: [
+    { anno:"1892", titolo:"Una vita", nota:"romanzo d'esordio, pubblicato a proprie spese" },
+    { anno:"1898", titolo:"Senilità", nota:"secondo romanzo, altro insuccesso commerciale" },
+    { anno:"1923", titolo:"La coscienza di Zeno", nota:"il capolavoro, romanzo psicoanalitico dell'inettitudine" },
+    { anno:"1926-1928", titolo:"La novella del buon vecchio e della bella fanciulla", nota:"racconto, pubblicato postumo nel 1929" },
+    { anno:"1929", titolo:"Corto viaggio sentimentale", nota:"racconto, pubblicato postumo" }
+  ],
+
+  // tipo: "nascita" | "formazione" | "opera" | "svolta" | "morte"
+  timeline: [
+    { anno:"1861", tipo:"nascita", titolo:"Nascita a Trieste", testo:"Nasce il 19 dicembre col nome di Aron Ettore Schmitz, in una famiglia ebraica di commercianti, in una Trieste ancora parte dell'Impero asburgico." },
+    { anno:"1874-1878", tipo:"formazione", titolo:"Il collegio commerciale in Germania", testo:"Il padre lo invia a studiare in un collegio commerciale a Segnitz, vicino Würzburg: un'educazione mitteleuropea che segnerà per sempre la sua doppia identità italiana e germanica, riflessa nello pseudonimo 'Italo Svevo'." },
+    { anno:"1880", tipo:"svolta", titolo:"Impiegato alla Unionbank", testo:"Il fallimento dell'azienda paterna lo costringe a un impiego da modesto commesso in una banca triestina, dove resterà quasi vent'anni scrivendo nel tempo libero." },
+    { anno:"1892", tipo:"opera", titolo:"Una vita", testo:"Pubblica a proprie spese il romanzo d'esordio, storia dell'inetto Alfonso Nitti: l'accoglienza di critica e pubblico è pressoché nulla." },
+    { anno:"1896", tipo:"svolta", titolo:"Il matrimonio con Livia Veneziani", testo:"Sposa la cugina Livia, di famiglia benestante, imparentata con un'importante azienda di vernici sottomarine." },
+    { anno:"1898", tipo:"opera", titolo:"Senilità", testo:"Pubblica il secondo romanzo, ancora un insuccesso commerciale: sconfortato, Svevo abbandonerà quasi del tutto la scrittura per circa un venticinquennio." },
+    { anno:"1899", tipo:"svolta", titolo:"L'ingresso nell'azienda Veneziani", testo:"Lascia la banca per entrare nell'azienda di vernici del suocero, diventandone un dirigente di successo, con frequenti viaggi d'affari anche in Inghilterra." },
+    { anno:"1907", tipo:"svolta", titolo:"Le lezioni d'inglese con James Joyce", testo:"Per motivi di lavoro prende lezioni private d'inglese dallo scrittore irlandese, allora insegnante a Trieste: nasce un'amicizia che si rivelerà decisiva per la sua fortuna letteraria." },
+    { anno:"1923", tipo:"opera", titolo:"La coscienza di Zeno", testo:"Pubblica a proprie spese il romanzo della maturità, costruito sulla finzione di un memoriale psicoanalitico: anche questa volta l'Italia letteraria resta in un primo momento indifferente." },
+    { anno:"1925-1926", tipo:"svolta", titolo:"La tardiva consacrazione", testo:"Grazie alla promozione di Joyce presso gli ambienti letterari francesi e ai fondamentali articoli di Eugenio Montale in Italia, Svevo ottiene finalmente, in tarda età, il riconoscimento della critica." },
+    { anno:"1928", tipo:"morte", titolo:"Morte a Motta di Livenza", testo:"Muore il 13 settembre per le conseguenze di un incidente automobilistico, poco dopo aver assaporato il successo letterario a lungo atteso." }
+  ],
+
+  fasi: [
+    { titolo:"Trieste e la formazione mitteleuropea (1861-1880)", testo:"Nasce in una famiglia ebraica di commercianti in una Trieste multiculturale e asburgica. Gli studi in un collegio commerciale tedesco gli danno una formazione doppia, italiana e germanica, che sceglierà di rivendicare nello stesso pseudonimo con cui firmerà le sue opere." },
+    { titolo:"Il primo Svevo: gli insuccessi (1880-1899)", testo:"Impiegato in banca dopo il crollo economico della famiglia, scrive nel tempo libero i primi due romanzi, Una vita e Senilità, incentrati sulla figura dell'inetto incapace di vivere pienamente. Entrambi passano quasi inosservati, spingendolo a un lungo allontanamento dalla letteratura." },
+    { titolo:"Il lungo silenzio e l'incontro con Joyce (1899-1922)", testo:"Diventato un affermato uomo d'affari nell'azienda di vernici del suocero, si dedica per un quarto di secolo quasi esclusivamente al lavoro. L'amicizia nata dalle lezioni d'inglese con James Joyce, a partire dal 1907, gli restituisce fiducia nella propria scrittura e si rivelerà decisiva per il futuro successo internazionale." },
+    { titolo:"La coscienza di Zeno e la tardiva gloria (1923-1928)", testo:"Pubblica nel 1923 il suo capolavoro, romanzo che applica la lezione della psicoanalisi freudiana alla costruzione narrativa. Ignorato in un primo momento dalla critica italiana, ottiene il riconoscimento internazionale grazie a Joyce e quello italiano grazie a Montale, proprio negli ultimi anni prima della morte improvvisa in un incidente stradale." }
+  ],
+
+  luoghi: ["Trieste", "Segnitz e Würzburg (Germania)", "Motta di Livenza"],
+
+  contesto: [
+    { titolo:"Il romanzo e la psicoanalisi freudiana", testo:"Svevo è tra i primi narratori italiani a conoscere e applicare le teorie di Freud: ne La coscienza di Zeno la psicoanalisi non è solo tema ma principio costruttivo, con un narratore inattendibile e una scrittura che imita il flusso della memoria." },
+    { titolo:"L'amicizia con James Joyce", testo:"Il sostegno di Joyce, che fece conoscere le opere di Svevo negli ambienti letterari parigini, fu decisivo per la sua riscoperta: un caso emblematico di come il riconoscimento internazionale abbia preceduto quello italiano." }
+  ],
+
+  nota: "Scheda biografica sintetica — materiale di ripasso per la maturità 2027"
+};
+
+/* ============================================================
+   MOTORE DI RENDERING — non modificare
+   ============================================================ */
+const ICONE = {
+  nascita: '<svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8"/></svg>',
+  morte: '<svg viewBox="0 0 24 24"><path d="M12 2v14M8 8l4-4 4 4M5 22h14M8 22v-4a4 4 0 0 1 8 0v4"/></svg>',
+  opera: '<svg viewBox="0 0 24 24"><path d="M4 4h9a3 3 0 0 1 3 3v13a3 3 0 0 0-3-3H4z"/><path d="M20 4h-2a3 3 0 0 0-3 3v13a3 3 0 0 1 3-3h2z"/></svg>',
+  svolta: '<svg viewBox="0 0 24 24"><path d="M12 2l2.4 7.2H22l-6 4.6 2.3 7.2L12 16.4l-6.3 4.6 2.3-7.2-6-4.6h7.6z"/></svg>',
+  formazione: '<svg viewBox="0 0 24 24"><path d="M2 9l10-5 10 5-10 5-10-5z"/><path d="M6 11v5c0 1.7 2.7 3 6 3s6-1.3 6-3v-5"/></svg>',
+  penna: '<svg viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg>',
+  luogo: '<svg viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg>'
+};
+function icona(nome){ return ICONE[nome] || ICONE.opera; }
+
+document.getElementById('nome-autore').textContent = AUTORE.nome;
+document.getElementById('anni-vita').textContent = AUTORE.anniVita;
+document.getElementById('citazione-chiave').textContent = AUTORE.citazioneChiave;
+document.getElementById('footer-nota').textContent = AUTORE.nota;
+
+// In breve
+document.getElementById('in-breve').innerHTML = AUTORE.inBreve.map(f => `
+  <div class="fatto">
+    <div class="icona">${icona(f.icona)}</div>
+    <div class="etichetta">${f.etichetta}</div>
+    <div class="valore">${f.valore}</div>
+  </div>
+`).join('');
+
+// Opere principali (data sempre visibile per ogni opera)
+document.getElementById('opere').innerHTML = AUTORE.operePrincipali.map(o => `
+  <div class="opera-item">
+    <div class="opera-anno">${o.anno}</div>
+    <div class="opera-corpo">
+      <div class="opera-titolo">${o.titolo}</div>
+      ${o.nota ? `<div class="opera-nota">${o.nota}</div>` : ''}
+    </div>
+  </div>
+`).join('');
+
+// Timeline
+document.getElementById('timeline').innerHTML = AUTORE.timeline.map(t => `
+  <div class="tappa ${t.tipo === 'morte' ? 'morte' : ''}">
+    <div class="puntino">${icona(t.tipo)}</div>
+    <span class="anno">${t.anno}</span>
+    <div class="titolo-tappa">${t.titolo}</div>
+    <div class="testo-tappa">${t.testo}</div>
+  </div>
+`).join('');
+
+// Fasi
+document.getElementById('fasi').innerHTML = AUTORE.fasi.map(f => `
+  <div class="fase">
+    <h3>${f.titolo}</h3>
+    <p>${f.testo}</p>
+  </div>
+`).join('');
+
+// Luoghi (opzionale)
+if (AUTORE.luoghi && AUTORE.luoghi.length) {
+  document.getElementById('sezione-luoghi').style.display = 'block';
+  document.getElementById('luoghi').innerHTML = AUTORE.luoghi.map(l => `
+    <div class="luogo">${icona('luogo')}<span>${l}</span></div>
+  `).join('');
+}
+
+// Contesto
+document.getElementById('contesto').innerHTML = AUTORE.contesto.map(c => `
+  <div>
+    <h4>${c.titolo}</h4>
+    <p>${c.testo}</p>
+  </div>
+`).join('');
+</script>
+</body>
+</html>
